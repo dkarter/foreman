@@ -16,6 +16,7 @@ jobs:
       contents: write
       pull-requests: write
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
@@ -47,6 +48,7 @@ jobs:
       contents: write
       id-token: write
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout release tag
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -59,6 +61,7 @@ jobs:
         # v7.0.0 is an immutable GitHub release.
         uses: actions/setup-go@v7.0.0
         with:
+          cache: false
           go-version: '1.26.5'
 
       - name: Set up Node.js
@@ -71,6 +74,7 @@ jobs:
         # v4.2.3 is an immutable GitHub release.
         uses: jdx/mise-action@v4.2.3
         with:
+          cache: false
           install_args: aube
 
       - name: Install frontend dependencies
@@ -104,6 +108,7 @@ jobs:
       contents: write
       id-token: write
     runs-on: macos-26
+    timeout-minutes: 30
     steps:
       - name: Checkout release tag
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -115,6 +120,7 @@ jobs:
         # v7.0.0 is an immutable GitHub release.
         uses: actions/setup-go@v7.0.0
         with:
+          cache: false
           go-version: '1.26.5'
 
       - name: Set up Node.js
@@ -127,6 +133,7 @@ jobs:
         # v4.2.3 is an immutable GitHub release.
         uses: jdx/mise-action@v4.2.3
         with:
+          cache: false
           install_args: aube
 
       - name: Install frontend dependencies
@@ -155,6 +162,7 @@ jobs:
     permissions:
       contents: write
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Publish immutable release
         run: >-

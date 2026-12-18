@@ -1,0 +1,47 @@
+amends "package://github.com/jdx/hk/releases/download/v2.17.0/hk@2.17.0#/Config.pkl"
+
+local arbitre = new Mapping<String, Step> {
+  ["arbitre"] {
+    glob = List(".github/workflows/*.yaml", ".github/workflows/*.yml", ".github/dependabot.y*ml", "**/action.yml", "**/action.yaml")
+    batch = true
+    diagnostic_format = "sarif"
+    check = "arbitre --format sarif {{files}}"
+    check_diff = "hk util sarif-diff -- arbitre --format sarif {{files}}"
+    fix = "arbitre --fix {{files}}"
+  }
+}
+
+hooks {
+  ["pre-commit"] {
+    fix = true
+    stash = "git"
+    steps {
+      ...arbitre
+      ["betterleaks"] {
+        // betterleaks 2 reads the staged changes as a patch on stdin.
+        check = "bash -o pipefail -c 'git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ | betterleaks stdin --git-diff --redact --no-banner'"
+      }
+    }
+  }
+  ["commit-msg"] {
+    steps {
+      ["conventional-commits"] {
+        check = "committed --commit-file {{commit_msg_file}}"
+      }
+    }
+  }
+  ["pre-push"] {
+    steps {
+      ["fmt-check"] {
+        check = "mise run fmt-check"
+      }
+    }
+  }
+  ["check"] {
+    steps = arbitre
+  }
+  ["fix"] {
+    fix = true
+    steps = arbitre
+  }
+}
