@@ -62,7 +62,7 @@ jobs:
         uses: actions/setup-go@v7.0.0
         with:
           cache: false
-          go-version: '1.26.5'
+          go-version: '1.27.5'
 
       - name: Set up Node.js
         # v7.0.0 is an immutable GitHub release.
@@ -121,7 +121,7 @@ jobs:
         uses: actions/setup-go@v7.0.0
         with:
           cache: false
-          go-version: '1.26.5'
+          go-version: '1.27.5'
 
       - name: Set up Node.js
         # v7.0.0 is an immutable GitHub release.

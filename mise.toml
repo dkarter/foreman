@@ -3,7 +3,7 @@
 "github:crate-ci/committed" = "latest"
 dprint = "latest"
 fnox = "latest"
-go = "1.26.5"
+go = "1.27.5"
 pitchfork = "latest"
 node = "24.18.0"
 "github:dmno-dev/varlock" = "1.13.0"
